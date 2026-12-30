@@ -29,8 +29,8 @@ Gradle, on Linux and macOS runners.
 The action only does something when the job fails, times out or is cancelled **and** a test JVM is
 still alive, or Surefire left a timeout dump. A plain test failure sends nothing.
 
-When it does, the thread dumps go to threadmine.dev for analysis. They are also kept as a workflow
-artifact. The repository name is not sent. Reports made without an account expire after 7 days.
+When it does, the thread dumps go to the [ThreadMine analyzer](https://threadmine.dev/en/analyze).
+They are also kept as a workflow artifact. The repository name is not sent. Reports made without an account expire after 7 days.
 Set `analyze: false` to keep the dumps only in the artifact and send nothing.
 
 ## Inputs
@@ -101,6 +101,15 @@ Surefire 3.6.0 it can write a jstack dump right before the kill, and this action
 - JVMs started with `-XX:+DisableAttachMechanism` cannot be dumped by `jcmd`.
 - Windows runners are not supported yet. Self-hosted runners need a runner version with Node 24.
 - The action never fails your job. Its own errors show up as warnings.
+
+## Reading the diagnosis
+
+- [BLOCKED vs WAITING vs TIMED_WAITING](https://threadmine.dev/en/resources/blocked-vs-waiting-vs-timed-waiting):
+  what each thread state in the report means for a hung test.
+- [Deadlocks in a thread dump](https://threadmine.dev/en/resources/deadlock-analyzer): how to read the lock
+  cycle the report points at.
+- [How to take a thread dump](https://threadmine.dev/en/resources/how-to-take-a-thread-dump): to reproduce
+  the hang locally with `jcmd` or `jstack` and compare.
 
 ## License
 
